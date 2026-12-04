@@ -5,165 +5,148 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mustafa Hilal AL-Omairi</title>
 <meta name="description" content="Mustafa Hilal AL-Omairi – contact card">
-<meta name="theme-color" content="#0b4fb3">
+<meta name="theme-color" content="#0b1422">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Nunito:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts/tajawal.css">
 <style>
-  :root { --blue: #0b4fb3; --blue2: #1e7be0; --green: #22b07d; --ink: #0f1f3d; --muted: #5b6b86; --line: #e6ecf4; --bg: #eef3fa; --card: #ffffff; --row: #f5f8fc; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #e8eef9; --muted: #9aabc6; --line: #24324f; --bg: #0a1222; --card: #111c33; --row: #17243f; }
-  }
+  :root { --bg: #0b1422; --panel: #0f1b2c; --row: #111f33; --line: #1f3049; --text: #f2f6fc; --muted: #9aabc4; --accent: #2bb8ec; --blue: #0b4fb3; --green: #22b07d; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: 'Nunito', 'Tajawal', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; padding: 18px 16px 40px; }
-  html[lang="ar"] body { font-family: 'Tajawal', 'Nunito', system-ui, sans-serif; }
-  .card { align-self: flex-start; width: 100%; max-width: 420px; background: var(--card); border-radius: 32px; overflow: hidden; box-shadow: 0 30px 70px rgba(15,31,61,.18); }
+  body { font-family: 'Barlow', 'Tajawal', system-ui, sans-serif; background: #070d17; color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 14px 12px 30px; }
+  html[lang="ar"] body { font-family: 'Tajawal', 'Barlow', system-ui, sans-serif; }
+  .card { align-self: flex-start; position: relative; width: 100%; max-width: 420px; background: var(--panel); border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 
-  /* header */
-  .hero { position: relative; height: 232px; background: linear-gradient(135deg, var(--green) 0%, var(--blue2) 55%, var(--blue) 100%); overflow: hidden; }
-  .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); }
-  .hero::before { width: 260px; height: 260px; top: -120px; right: -70px; }
-  .hero::after { width: 180px; height: 180px; bottom: -110px; left: -40px; }
-  .wave { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 60px; z-index: 1; }
+  /* light hero with the logo */
+  .hero { position: relative; padding: 46px 20px 92px; text-align: center; background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f1f5fa 55%, #e3eaf3 100%); }
+  .lang { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3; display: flex; padding: 3px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(11,20,34,.12); }
+  .lang button { border: 0; background: none; color: #0b1422; font: 700 13px 'Barlow', 'Tajawal', sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: #0b1f3a; color: #fff; }
+  .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; transition: transform .15s; }
+  .brand:active { transform: scale(.97); }
+  .brand img { width: 190px; height: 190px; filter: drop-shadow(0 18px 24px rgba(11,31,58,.22)); }
+  .brand .word { margin-top: 2px; font: 900 44px/1 'Nunito', sans-serif; letter-spacing: .5px; }
+  .brand .word .w { color: var(--blue); } .brand .word .r { color: var(--green); }
+  .watch { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 7px 18px 7px 7px; border-radius: 999px; background: #fff; color: #0b1422; font-weight: 700; font-size: 15px; text-decoration: none;
+    box-shadow: 0 8px 22px rgba(11,31,58,.16); }
+  html[dir="rtl"] .watch { padding: 7px 7px 7px 18px; }
+  .watch i { width: 28px; height: 28px; border-radius: 50%; background: #0b1f3a; display: grid; place-items: center; }
+  .watch i svg { width: 12px; height: 12px; margin-left: 2px; }
+  .hwave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
 
-  /* language switch */
-  .lang { position: absolute; top: 16px; inset-inline-start: 16px; z-index: 3; display: flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.2); backdrop-filter: blur(6px); }
-  .lang button { border: 0; background: none; color: #fff; font: 800 13px 'Nunito', 'Tajawal', sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-  .lang button.on { background: #fff; color: var(--blue); }
+  /* identity */
+  .who { position: relative; display: flex; align-items: center; gap: 14px; padding: 4px 22px 0; margin-top: -6px; }
+  .who .ph { width: 74px; height: 74px; flex: none; border-radius: 50%; overflow: hidden; position: relative; border: 2px solid var(--accent);
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbe9fb 45%, #9fc3f0 100%); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .who .ph img { position: absolute; left: 50%; bottom: 0; width: 120%; transform: translateX(-50%); }
+  .who h1 { margin: 0; font-size: 27px; line-height: 1.15; font-weight: 700; }
+  .sub { display: flex; align-items: center; gap: 10px; margin: 14px 22px 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--accent); color: var(--muted); font-size: 18px; font-weight: 500; }
+  .bar { width: 58px; height: 3px; border-radius: 3px; background: var(--accent); margin: 16px 22px 0; }
 
-  /* logo → video page */
-  .logo { position: absolute; top: 10px; inset-inline-end: 12px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; transition: transform .15s; }
-  .logo:active { transform: scale(.94); }
-  .logo img { width: 108px; height: 108px; filter: drop-shadow(0 12px 18px rgba(4,20,60,.35)); animation: bob 3.2s ease-in-out infinite; }
-  .logo span { display: flex; align-items: center; gap: 5px; color: #fff; font: 800 12px 'Nunito', 'Tajawal', sans-serif; background: rgba(255,255,255,.2); backdrop-filter: blur(6px); padding: 4px 10px; border-radius: 999px; }
-  .logo span svg { width: 10px; height: 10px; }
-  @keyframes bob { 50% { transform: translateY(-4px); } }
-  @media (prefers-reduced-motion: reduce) { .logo img { animation: none; } }
-
-  /* photo */
-  .avatar { position: relative; width: 150px; height: 150px; margin: -120px auto 0; border-radius: 50%; padding: 6px; background: var(--card); box-shadow: 0 14px 30px rgba(15,31,61,.2); z-index: 2; }
-  .avatar .in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative;
-    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbe9fb 45%, #9fc3f0 100%); }
-  .avatar .in img { position: absolute; left: 50%; bottom: 0; width: 118%; transform: translateX(-50%); display: block; }
-
-  .name { text-align: center; padding: 14px 20px 0; }
-  .name h1 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 900; }
-  .name h1 span { color: var(--blue); white-space: nowrap; }
-  @media (prefers-color-scheme: dark) { .name h1 span { color: #6fa8ff; } }
-  .name p { margin: 6px 0 0; color: var(--muted); font-weight: 700; font-size: 15px; }
-
-  /* list */
-  .list { padding: 20px 16px 4px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: var(--row); text-decoration: none; color: var(--ink); border: 1px solid var(--line); transition: transform .12s; }
-  .row:active { transform: scale(.98); }
-  .row .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+  /* rows */
+  .list { padding: 20px 16px 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 18px; background: var(--row); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: transform .12s, border-color .2s; }
+  .row:active { transform: scale(.98); border-color: var(--accent); }
+  .row .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 6px 14px rgba(0,0,0,.3); }
   .row .ic svg { width: 24px; height: 24px; }
+  .ic.call { background: linear-gradient(160deg, #1f5fae, #0b2f63); }
+  .ic.wa { background: linear-gradient(160deg, #3ddc6f, #16a34a); }
+  .ic.mail { background: linear-gradient(160deg, #3cc8f5, #1287c9); }
+  .ic.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .ic.save { background: linear-gradient(160deg, #2b3f5e, #172740); }
   .row .t { flex: 1; min-width: 0; }
-  .row .l { display: block; font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
-  html[lang="ar"] .row .l { letter-spacing: 0; font-size: 13px; }
-  .row .v { display: block; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .l { display: block; font-size: 17px; font-weight: 700; }
+  .row .v { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .go { color: var(--muted); flex: none; width: 18px; height: 18px; }
   html[dir="rtl"] .row .go { transform: scaleX(-1); }
+  html[dir="rtl"] .row .v, html[dir="rtl"] .sub { text-align: right; }
 
-  /* buttons */
-  .acts { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 16px; }
-  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border-radius: 18px; border: 0; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; text-decoration: none; }
-  .btn.save { background: var(--ink); color: var(--card); }
-  .btn.share { width: 54px; background: var(--row); color: var(--ink); border: 1px solid var(--line); }
-  .btn svg { width: 22px; height: 22px; }
-
-  .app { display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 12px 14px; border-radius: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, color-mix(in srgb, var(--green) 14%, var(--card)), color-mix(in srgb, var(--blue) 12%, var(--card))); }
-  .app img { width: 48px; height: 48px; }
-  .app .w { color: var(--blue); } .app .r { color: var(--green); }
-  .app small { display: block; color: var(--muted); font-weight: 700; }
-  footer { text-align: center; color: var(--muted); font-size: 12px; font-weight: 700; padding: 18px 0 22px; }
-  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; background: var(--ink); color: var(--card); padding: 10px 18px; border-radius: 14px; font-weight: 800; transition: .25s; pointer-events: none; z-index: 20; }
-  .toast.on { opacity: 1; transform: translate(-50%, 0); }
-
+  /* dotted footer wave */
+  .foot { position: relative; height: 84px; margin-top: 18px; overflow: hidden; }
+  .foot .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(43,184,236,.55) 1.1px, transparent 1.4px); background-size: 7px 7px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 70%); mask-image: linear-gradient(180deg, transparent 0%, #000 70%); opacity: .7; }
+  .foot svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 60px; }
 </style>
 </head>
 <body>
 <main class="card">
   <div class="hero">
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="ar">عربي</button>
       <button type="button" data-l="en">EN</button>
+      <button type="button" data-l="ar">عربي</button>
     </div>
-    <a class="logo" href="video.html" aria-label="WorkRoster video">
+    <a class="brand" href="video.html" aria-label="WorkRoster video">
       <img src="logo.png" alt="WorkRoster">
-      <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg><b data-t="video"></b></span>
+      <span class="word" dir="ltr"><span class="w">Work</span><span class="r">Roster</span></span>
     </a>
-    <svg class="wave" viewBox="0 0 420 60" preserveAspectRatio="none"><path d="M0 34 C 90 0, 170 64, 260 30 S 380 6, 420 22 L420 60 L0 60 Z" fill="var(--card)"/></svg>
+    <div><a class="watch" href="video.html"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></i><span data-t="video"></span></a></div>
+    <svg class="hwave" viewBox="0 0 420 70" preserveAspectRatio="none">
+      <path d="M0 40 C 110 10, 230 62, 420 18 L420 70 L0 70 Z" fill="var(--panel)"/>
+      <path d="M0 40 C 110 10, 230 62, 420 18" fill="none" stroke="#2bb8ec" stroke-width="3"/>
+      <path d="M0 50 C 120 22, 240 70, 420 30" fill="none" stroke="#2bb8ec" stroke-opacity=".35" stroke-width="1.5"/>
+    </svg>
   </div>
 
-  <div class="avatar"><div class="in"><img src="photo.png" alt="Mustafa Hilal AL-Omairi"></div></div>
-  <div class="name">
+  <div class="who">
+    <div class="ph"><img src="photo.png" alt=""></div>
     <h1 id="nm"></h1>
-    <p id="nm2"></p>
   </div>
+  <div class="sub" id="nm2"></div>
+  <div class="bar"></div>
 
   <section class="list">
     <a class="row" href="tel:+96892077480">
-      <span class="ic" style="background:color-mix(in srgb,var(--blue) 14%,transparent)"><svg viewBox="0 0 24 24" fill="#0b4fb3"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
-      <span class="t"><span class="l" data-t="mobile"></span><span class="v" dir="ltr">+968 9207 7480</span></span>
+      <span class="ic call"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+      <span class="t"><span class="l" data-t="call"></span><span class="v" dir="ltr">+968 9207 7480</span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="row" href="https://api.whatsapp.com/send?phone=96892077480">
-      <span class="ic" style="background:rgba(37,211,102,.16)"><svg viewBox="0 0 24 24" fill="#1fb855"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
+      <span class="ic wa"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
       <span class="t"><span class="l" data-t="wa"></span><span class="v" data-t="chat"></span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="row" href="mailto:bennewton.apps@gmail.com">
-      <span class="ic" style="background:rgba(234,67,53,.14)"><svg viewBox="0 0 24 24" fill="#ea4335"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm9 7.3L4 7.2V17h16V7.2l-8 5.1zM4.6 7l7.4 4.7L19.4 7H4.6z"/></svg></span>
+      <span class="ic mail"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
       <span class="t"><span class="l" data-t="email"></span><span class="v" dir="ltr">bennewton.apps@gmail.com</span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="row" href="https://www.instagram.com/2ms_7/">
-      <span class="ic" style="background:rgba(214,36,159,.13)"><svg viewBox="0 0 24 24" fill="none" stroke="#d6249f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#d6249f" stroke="none"/></svg></span>
+      <span class="ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>
       <span class="t"><span class="l" data-t="ig"></span><span class="v" dir="ltr">@2ms_7</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="row" href="mustafa.vcf" download="Mustafa Hilal AL-Omairi.vcf">
+      <span class="ic save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 016-6h2a6 6 0 016 6v1M19 8v6M16 11h6"/></svg></span>
+      <span class="t"><span class="l" data-t="save"></span><span class="v" data-t="saveSub"></span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
   </section>
 
-  <div class="acts">
-    <a class="btn save" href="mustafa.vcf" download="Mustafa Hilal AL-Omairi.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 016-6h2a6 6 0 016 6v1M19 8v6M16 11h6"/></svg><span data-t="save"></span></a>
-    <button class="btn share" id="share" type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  <div class="foot">
+    <div class="dots"></div>
+    <svg viewBox="0 0 420 60" preserveAspectRatio="none">
+      <path d="M0 40 C 120 10, 260 58, 420 24" fill="none" stroke="#2bb8ec" stroke-width="2.5"/>
+      <path d="M0 50 C 130 24, 270 66, 420 36" fill="none" stroke="#2bb8ec" stroke-opacity=".35" stroke-width="1.5"/>
+    </svg>
   </div>
-
-  <a class="app" href="../"><img src="logo.png" alt=""><div><b dir="ltr"><span class="w">Work</span><span class="r">Roster</span></b><small data-t="app"></small></div></a>
-
-  <footer data-t="foot"></footer>
 </main>
-
-<div class="toast" id="toast"></div>
 
 <script>
   const T = {
-    en: { name: 'Mustafa Hilal <span>AL-Omairi</span>', name2: 'مصطفى هلال العميري', video: 'Watch video', mobile: 'Mobile', wa: 'WhatsApp', chat: 'Chat with me',
-          email: 'Email', ig: 'Instagram', save: 'Save Contact', app: 'Shift calendar app', foot: '© 2026 Mustafa Hilal AL-Omairi', copied: 'Link copied' },
-    ar: { name: 'مصطفى هلال <span>العميري</span>', name2: 'Mustafa Hilal AL-Omairi', video: 'شاهد الفيديو', mobile: 'الجوال', wa: 'واتساب', chat: 'راسلني على واتساب',
-          email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'حفظ جهة الاتصال', app: 'تطبيق جدول الشفتات', foot: '© 2026 مصطفى هلال العميري', copied: 'تم نسخ الرابط' },
+    en: { name: 'Mustafa Hilal AL-Omairi', name2: 'مصطفى هلال العميري', video: 'Tap to watch the film', call: 'Call', wa: 'WhatsApp', chat: 'Chat with me directly',
+          email: 'Email', ig: 'Instagram', save: 'Save Contact', saveSub: 'Add me to your phone' },
+    ar: { name: 'مصطفى هلال العميري', name2: 'Mustafa Hilal AL-Omairi', video: 'اضغط لمشاهدة الفيديو', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة',
+          email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'حفظ جهة الاتصال', saveSub: 'أضف رقمي إلى جوالك' },
   };
-  let L;
   function setLang(l) {
-    L = T[l] ? l : 'en';
-    try { localStorage.setItem('card.lang', L); } catch (e) {}
-    const t = T[L], h = document.documentElement;
-    h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
-    document.getElementById('nm').innerHTML = t.name;
+    l = T[l] ? l : 'en';
+    try { localStorage.setItem('card.lang', l); } catch (e) {}
+    const t = T[l], h = document.documentElement;
+    h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('nm').textContent = t.name;
     document.getElementById('nm2').textContent = t.name2;
     document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
-    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
   }
   let saved = null; try { saved = localStorage.getItem('card.lang'); } catch (e) {}
-  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
+  setLang(new URLSearchParams(location.search).get('lang') || saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
   document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-
-  const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
-  document.getElementById('share').onclick = async () => {
-    const url = location.href.split('#')[0].split('?')[0];
-    const data = { title: 'Mustafa Hilal AL-Omairi', text: 'Mustafa Hilal AL-Omairi', url };
-    try { if (navigator.share) return await navigator.share(data); await navigator.clipboard.writeText(url); toast(T[L].copied); }
-    catch (e) { /* cancelled */ }
-  };
 </script>
 </body>
 </html>
