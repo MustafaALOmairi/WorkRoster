@@ -19,7 +19,7 @@
   html, body { margin: 0; }
   body { font-family: 'Nunito', 'Tajawal', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; padding: 18px 16px 40px; }
   html[lang="ar"] body { font-family: 'Tajawal', 'Nunito', system-ui, sans-serif; }
-  .card { width: 100%; max-width: 420px; background: var(--card); border-radius: 32px; overflow: hidden; box-shadow: 0 30px 70px rgba(15,31,61,.18); }
+  .card { align-self: flex-start; width: 100%; max-width: 420px; background: var(--card); border-radius: 32px; overflow: hidden; box-shadow: 0 30px 70px rgba(15,31,61,.18); }
 
   /* header */
   .hero { position: relative; height: 232px; background: linear-gradient(135deg, var(--green) 0%, var(--blue2) 55%, var(--blue) 100%); overflow: hidden; }
@@ -33,14 +33,14 @@
   .lang button { border: 0; background: none; color: #fff; font: 800 13px 'Nunito', 'Tajawal', sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
   .lang button.on { background: #fff; color: var(--blue); }
 
-  /* promo video tile */
-  .vid { position: absolute; top: 16px; inset-inline-end: 16px; z-index: 3; width: 84px; height: 142px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,.85); padding: 0; cursor: pointer;
-    background: #dfe9f7 url(promo-poster.jpg) center/cover; box-shadow: 0 12px 26px rgba(4,20,60,.35); transition: transform .15s; }
-  .vid:active { transform: scale(.95); }
-  .vid::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(4,20,60,.55)); }
-  .vid .play { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; z-index: 1; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
-  .vid .play svg { width: 16px; height: 16px; margin-left: 3px; }
-  .vid small { position: absolute; left: 0; right: 0; bottom: 7px; z-index: 1; color: #fff; font: 800 11px 'Nunito', 'Tajawal', sans-serif; text-align: center; }
+  /* logo → video page */
+  .logo { position: absolute; top: 10px; inset-inline-end: 12px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; transition: transform .15s; }
+  .logo:active { transform: scale(.94); }
+  .logo img { width: 108px; height: 108px; filter: drop-shadow(0 12px 18px rgba(4,20,60,.35)); animation: bob 3.2s ease-in-out infinite; }
+  .logo span { display: flex; align-items: center; gap: 5px; color: #fff; font: 800 12px 'Nunito', 'Tajawal', sans-serif; background: rgba(255,255,255,.2); backdrop-filter: blur(6px); padding: 4px 10px; border-radius: 999px; }
+  .logo span svg { width: 10px; height: 10px; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .logo img { animation: none; } }
 
   /* photo */
   .avatar { position: relative; width: 150px; height: 150px; margin: -120px auto 0; border-radius: 50%; padding: 6px; background: var(--card); box-shadow: 0 14px 30px rgba(15,31,61,.2); z-index: 2; }
@@ -82,11 +82,6 @@
   .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; background: var(--ink); color: var(--card); padding: 10px 18px; border-radius: 14px; font-weight: 800; transition: .25s; pointer-events: none; z-index: 20; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-  /* video player */
-  .player { position: fixed; inset: 0; z-index: 10; background: rgba(3,10,25,.92); display: none; align-items: center; justify-content: center; padding: 16px; }
-  .player.on { display: flex; }
-  .player video { max-width: 100%; max-height: 100%; aspect-ratio: 9 / 16; border-radius: 22px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
-  .player .x { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -96,10 +91,10 @@
       <button type="button" data-l="ar">عربي</button>
       <button type="button" data-l="en">EN</button>
     </div>
-    <button class="vid" id="vidBtn" type="button" aria-label="Play WorkRoster video">
-      <span class="play"><svg viewBox="0 0 24 24" fill="#0b4fb3"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></span>
-      <small data-t="video"></small>
-    </button>
+    <a class="logo" href="video.html" aria-label="WorkRoster video">
+      <img src="logo.png" alt="WorkRoster">
+      <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg><b data-t="video"></b></span>
+    </a>
     <svg class="wave" viewBox="0 0 420 60" preserveAspectRatio="none"><path d="M0 34 C 90 0, 170 64, 260 30 S 380 6, 420 22 L420 60 L0 60 Z" fill="var(--card)"/></svg>
   </div>
 
@@ -138,17 +133,13 @@
   <footer data-t="foot"></footer>
 </main>
 
-<div class="player" id="player">
-  <button class="x" id="close" type="button" aria-label="Close">×</button>
-  <video id="video" src="promo.mp4" poster="promo-poster.jpg" playsinline controls preload="none"></video>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
   const T = {
-    en: { name: 'Mustafa Hilal <span>AL-Omairi</span>', name2: 'مصطفى هلال العميري', video: 'Watch', mobile: 'Mobile', wa: 'WhatsApp', chat: 'Chat with me',
+    en: { name: 'Mustafa Hilal <span>AL-Omairi</span>', name2: 'مصطفى هلال العميري', video: 'Watch video', mobile: 'Mobile', wa: 'WhatsApp', chat: 'Chat with me',
           email: 'Email', ig: 'Instagram', save: 'Save Contact', app: 'Shift calendar app', foot: '© 2026 Mustafa Hilal AL-Omairi', copied: 'Link copied' },
-    ar: { name: 'مصطفى هلال <span>العميري</span>', name2: 'Mustafa Hilal AL-Omairi', video: 'شاهد', mobile: 'الجوال', wa: 'واتساب', chat: 'راسلني على واتساب',
+    ar: { name: 'مصطفى هلال <span>العميري</span>', name2: 'Mustafa Hilal AL-Omairi', video: 'شاهد الفيديو', mobile: 'الجوال', wa: 'واتساب', chat: 'راسلني على واتساب',
           email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'حفظ جهة الاتصال', app: 'تطبيق جدول الشفتات', foot: '© 2026 مصطفى هلال العميري', copied: 'تم نسخ الرابط' },
   };
   let L;
@@ -165,14 +156,6 @@
   let saved = null; try { saved = localStorage.getItem('card.lang'); } catch (e) {}
   setLang(saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
   document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-
-  // promo video: plays only when tapped
-  const player = document.getElementById('player'), video = document.getElementById('video');
-  document.getElementById('vidBtn').onclick = () => { player.classList.add('on'); video.currentTime = 0; video.play().catch(() => {}); };
-  const close = () => { video.pause(); player.classList.remove('on'); };
-  document.getElementById('close').onclick = close;
-  player.onclick = e => { if (e.target === player) close(); };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
   document.getElementById('share').onclick = async () => {
