@@ -5,56 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mustafa Hilal AL-Omairi</title>
 <meta name="description" content="Mustafa Hilal AL-Omairi – contact card">
-<meta name="theme-color" content="#0b1422">
+<meta name="theme-color" content="#d8f0f7">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Nunito:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts/tajawal.css">
 <style>
-  :root { --bg: #0b1422; --panel: #0f1b2c; --row: #111f33; --line: #1f3049; --text: #f2f6fc; --muted: #9aabc4; --accent: #2bb8ec; --blue: #0b4fb3; --green: #22b07d; }
+  :root { --panel: #ffffff; --row: #f3f9fc; --line: #dcebf3; --text: #0f1f3d; --muted: #5b6b86; --accent: #1e7be0; --blue: #0b4fb3; --green: #22b07d; --grad: linear-gradient(90deg, #22b07d, #1e7be0 55%, #0b4fb3); }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: 'Barlow', 'Tajawal', system-ui, sans-serif; background: #070d17; color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 14px 12px 30px; }
+  body { font-family: 'Barlow', 'Tajawal', system-ui, sans-serif; background: radial-gradient(circle at 0% 0%, #e8f8fc 0%, transparent 50%), radial-gradient(circle at 100% 100%, #d4ecf6 0%, transparent 55%), #e3f3f9; color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 14px 12px 30px; }
   html[lang="ar"] body { font-family: 'Tajawal', 'Barlow', system-ui, sans-serif; }
-  .card { align-self: flex-start; position: relative; width: 100%; max-width: 420px; background: var(--panel); border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .card { align-self: flex-start; position: relative; width: 100%; max-width: 420px; background: var(--panel); border-radius: 28px; overflow: hidden; box-shadow: 0 26px 60px rgba(11,79,179,.16); }
 
   /* light hero with the logo */
-  .hero { position: relative; padding: 46px 20px 92px; text-align: center; background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f1f5fa 55%, #e3eaf3 100%); }
-  .lang { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3; display: flex; padding: 3px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(11,20,34,.12); }
-  .lang button { border: 0; background: none; color: #0b1422; font: 700 13px 'Barlow', 'Tajawal', sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-  .lang button.on { background: #0b1f3a; color: #fff; }
+  .hero { position: relative; padding: 46px 20px 92px; text-align: center; overflow: hidden; background: radial-gradient(circle at 50% 30%, #f4fcff 0%, #dff3f9 50%, #c6e8f2 100%); }
+  .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; }
+  .hero::before { width: 150px; height: 150px; left: -60px; bottom: 40px; background: rgba(120,200,225,.45); }
+  .hero::after { width: 120px; height: 120px; right: -40px; top: -40px; background: rgba(240,232,220,.8); }
+  .hero > * { position: relative; }
+  .lang { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3; display: flex; padding: 3px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(11,79,179,.14); }
+  .lang button { border: 0; background: none; color: var(--text); font: 700 13px 'Barlow', 'Tajawal', sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: var(--blue); color: #fff; }
   .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; transition: transform .15s; }
   .brand:active { transform: scale(.97); }
   .brand img { width: 190px; height: 190px; filter: drop-shadow(0 18px 24px rgba(11,31,58,.22)); }
   .brand .word { margin-top: 2px; font: 900 44px/1 'Nunito', sans-serif; letter-spacing: .5px; }
   .brand .word .w { color: var(--blue); } .brand .word .r { color: var(--green); }
-  .watch { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 7px 18px 7px 7px; border-radius: 999px; background: #fff; color: #0b1422; font-weight: 700; font-size: 15px; text-decoration: none;
+  .watch { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 7px 18px 7px 7px; border-radius: 999px; background: #fff; color: var(--text); font-weight: 700; font-size: 15px; text-decoration: none;
     box-shadow: 0 8px 22px rgba(11,31,58,.16); }
   html[dir="rtl"] .watch { padding: 7px 7px 7px 18px; }
-  .watch i { width: 28px; height: 28px; border-radius: 50%; background: #0b1f3a; display: grid; place-items: center; }
+  .watch i { width: 28px; height: 28px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; }
   .watch i svg { width: 12px; height: 12px; margin-left: 2px; }
-  .hwave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
+  .hero > .hwave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
 
   /* identity */
   .who { position: relative; display: flex; align-items: center; gap: 14px; padding: 4px 22px 0; margin-top: -6px; }
-  .who .ph { width: 74px; height: 74px; flex: none; border-radius: 50%; overflow: hidden; position: relative; border: 2px solid var(--accent);
-    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbe9fb 45%, #9fc3f0 100%); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .who .ph { width: 74px; height: 74px; flex: none; border-radius: 50%; overflow: hidden; position: relative; border: 3px solid #fff; outline: 2px solid var(--green);
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbeefb 45%, #a8d6ee 100%); box-shadow: 0 8px 22px rgba(11,79,179,.22); }
   .who .ph img { position: absolute; left: 50%; bottom: 0; width: 120%; transform: translateX(-50%); }
   .who h1 { margin: 0; font-size: 27px; line-height: 1.15; font-weight: 700; }
-  .sub { display: flex; align-items: center; gap: 10px; margin: 14px 22px 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--accent); color: var(--muted); font-size: 18px; font-weight: 500; }
-  .bar { width: 58px; height: 3px; border-radius: 3px; background: var(--accent); margin: 16px 22px 0; }
+  .sub { display: flex; align-items: center; gap: 10px; margin: 14px 22px 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--green); color: var(--muted); font-size: 18px; font-weight: 500; }
+  .bar { width: 58px; height: 3px; border-radius: 3px; background: var(--grad); margin: 16px 22px 0; }
 
   /* rows */
   .list { padding: 20px 16px 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .row { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 18px; background: var(--row); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: transform .12s, border-color .2s; }
   .row:active { transform: scale(.98); border-color: var(--accent); }
-  .row .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 6px 14px rgba(0,0,0,.3); }
+  .row .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 14px rgba(11,79,179,.16); }
   .row .ic svg { width: 24px; height: 24px; }
-  .ic.call { background: linear-gradient(160deg, #1f5fae, #0b2f63); }
+  .ic.call { background: linear-gradient(160deg, #1e7be0, #0b4fb3); }
   .ic.wa { background: linear-gradient(160deg, #3ddc6f, #16a34a); }
   .ic.mail { background: linear-gradient(160deg, #3cc8f5, #1287c9); }
   .ic.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-  .ic.save { background: linear-gradient(160deg, #2b3f5e, #172740); }
+  .ic.save { background: linear-gradient(160deg, #3a4d6b, #0f1f3d); }
   .row .t { flex: 1; min-width: 0; }
   .row .l { display: block; font-size: 17px; font-weight: 700; }
   .row .v { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -62,9 +66,15 @@
   html[dir="rtl"] .row .go { transform: scaleX(-1); }
   html[dir="rtl"] .row .v, html[dir="rtl"] .sub { text-align: right; }
 
+  .dl { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 16px 0; height: 56px; border-radius: 18px; text-decoration: none; color: #fff; font-weight: 800; font-size: 17px;
+    background: var(--grad); box-shadow: 0 12px 26px rgba(11,79,179,.28); transition: transform .12s; }
+  .dl:active { transform: scale(.98); }
+  .dl svg { width: 24px; height: 24px; }
+  .dl small { font-weight: 600; opacity: .85; font-size: 13px; }
+
   /* dotted footer wave */
   .foot { position: relative; height: 84px; margin-top: 18px; overflow: hidden; }
-  .foot .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(43,184,236,.55) 1.1px, transparent 1.4px); background-size: 7px 7px;
+  .foot .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(30,123,224,.4) 1.1px, transparent 1.4px); background-size: 7px 7px;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 70%); mask-image: linear-gradient(180deg, transparent 0%, #000 70%); opacity: .7; }
   .foot svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 60px; }
 </style>
@@ -82,9 +92,10 @@
     </a>
     <div><a class="watch" href="video.html"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></i><span data-t="video"></span></a></div>
     <svg class="hwave" viewBox="0 0 420 70" preserveAspectRatio="none">
+      <defs><linearGradient id="wrg" x1="0" x2="1"><stop offset="0" stop-color="#22b07d"/><stop offset=".55" stop-color="#1e7be0"/><stop offset="1" stop-color="#0b4fb3"/></linearGradient></defs>
       <path d="M0 40 C 110 10, 230 62, 420 18 L420 70 L0 70 Z" fill="var(--panel)"/>
-      <path d="M0 40 C 110 10, 230 62, 420 18" fill="none" stroke="#2bb8ec" stroke-width="3"/>
-      <path d="M0 50 C 120 22, 240 70, 420 30" fill="none" stroke="#2bb8ec" stroke-opacity=".35" stroke-width="1.5"/>
+      <path d="M0 40 C 110 10, 230 62, 420 18" fill="none" stroke="url(#wrg)" stroke-width="3"/>
+      <path d="M0 50 C 120 22, 240 70, 420 30" fill="none" stroke="url(#wrg)" stroke-opacity=".35" stroke-width="1.5"/>
     </svg>
   </div>
 
@@ -118,11 +129,13 @@
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
   </section>
 
+  <a class="dl" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="dl"></span><small data-t="dlSub"></small></a>
+
   <div class="foot">
     <div class="dots"></div>
     <svg viewBox="0 0 420 60" preserveAspectRatio="none">
-      <path d="M0 40 C 120 10, 260 58, 420 24" fill="none" stroke="#2bb8ec" stroke-width="2.5"/>
-      <path d="M0 50 C 130 24, 270 66, 420 36" fill="none" stroke="#2bb8ec" stroke-opacity=".35" stroke-width="1.5"/>
+      <path d="M0 40 C 120 10, 260 58, 420 24" fill="none" stroke="url(#wrg)" stroke-width="2.5"/>
+      <path d="M0 50 C 130 24, 270 66, 420 36" fill="none" stroke="url(#wrg)" stroke-opacity=".35" stroke-width="1.5"/>
     </svg>
   </div>
 </main>
@@ -130,9 +143,9 @@
 <script>
   const T = {
     en: { name: 'Mustafa Hilal AL-Omairi', name2: 'مصطفى هلال العميري', video: 'Tap to watch the film', call: 'Call', wa: 'WhatsApp', chat: 'Chat with me directly',
-          email: 'Email', ig: 'Instagram', save: 'Save Contact', saveSub: 'Add me to your phone' },
+          email: 'Email', ig: 'Instagram', save: 'Save Contact', saveSub: 'Add me to your phone', dl: 'Download WorkRoster', dlSub: '· Free' },
     ar: { name: 'مصطفى هلال العميري', name2: 'Mustafa Hilal AL-Omairi', video: 'اضغط لمشاهدة الفيديو', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة',
-          email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'حفظ جهة الاتصال', saveSub: 'أضف رقمي إلى جوالك' },
+          email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'حفظ جهة الاتصال', saveSub: 'أضف رقمي إلى جوالك', dl: 'حمّل WorkRoster', dlSub: '· مجانًا' },
   };
   function setLang(l) {
     l = T[l] ? l : 'en';
