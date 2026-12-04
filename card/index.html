@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link rel="stylesheet" href="../fonts/tajawal.css">
 <style>
   :root { --blue: #0b4fb3; --blue2: #1e7be0; --green: #22b07d; --ink: #0f1f3d; --muted: #5b6b86; --line: #e6ecf4; --bg: #eef3fa; --card: #ffffff; --row: #f5f8fc; }
   @media (prefers-color-scheme: dark) {
@@ -17,46 +17,55 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: 'Nunito', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; padding: 18px 16px 40px; }
+  body { font-family: 'Nunito', 'Tajawal', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; padding: 18px 16px 40px; }
+  html[lang="ar"] body { font-family: 'Tajawal', 'Nunito', system-ui, sans-serif; }
   .card { width: 100%; max-width: 420px; background: var(--card); border-radius: 32px; overflow: hidden; box-shadow: 0 30px 70px rgba(15,31,61,.18); }
 
   /* header */
-  .hero { position: relative; height: 210px; background: linear-gradient(135deg, var(--green) 0%, var(--blue2) 55%, var(--blue) 100%); overflow: hidden; }
+  .hero { position: relative; height: 232px; background: linear-gradient(135deg, var(--green) 0%, var(--blue2) 55%, var(--blue) 100%); overflow: hidden; }
   .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); }
   .hero::before { width: 260px; height: 260px; top: -120px; right: -70px; }
   .hero::after { width: 180px; height: 180px; bottom: -110px; left: -40px; }
-  .wave { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 60px; }
-  .brand { position: absolute; top: 18px; left: 20px; display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 900; font-size: 15px; letter-spacing: .3px; text-decoration: none; opacity: .95; }
-  .brand img { width: 30px; height: 30px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.2)); }
+  .wave { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 60px; z-index: 1; }
 
-  .avatar { position: relative; width: 132px; height: 132px; margin: -92px auto 0; border-radius: 50%; padding: 6px; background: var(--card); box-shadow: 0 14px 30px rgba(15,31,61,.18); z-index: 2; }
-  .avatar .in { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font-size: 46px; font-weight: 900; color: #fff; letter-spacing: 1px;
-    background: linear-gradient(135deg, var(--blue), var(--green)); }
-  .avatar img { position: absolute; right: -4px; bottom: 2px; width: 46px; height: 46px; border-radius: 14px; background: var(--card); padding: 4px; box-shadow: 0 6px 14px rgba(15,31,61,.18); }
+  /* language switch */
+  .lang { position: absolute; top: 16px; inset-inline-start: 16px; z-index: 3; display: flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.2); backdrop-filter: blur(6px); }
+  .lang button { border: 0; background: none; color: #fff; font: 800 13px 'Nunito', 'Tajawal', sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: #fff; color: var(--blue); }
+
+  /* promo video tile */
+  .vid { position: absolute; top: 16px; inset-inline-end: 16px; z-index: 3; width: 84px; height: 142px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,.85); padding: 0; cursor: pointer;
+    background: #dfe9f7 url(promo-poster.jpg) center/cover; box-shadow: 0 12px 26px rgba(4,20,60,.35); transition: transform .15s; }
+  .vid:active { transform: scale(.95); }
+  .vid::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(4,20,60,.55)); }
+  .vid .play { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; z-index: 1; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .vid .play svg { width: 16px; height: 16px; margin-left: 3px; }
+  .vid small { position: absolute; left: 0; right: 0; bottom: 7px; z-index: 1; color: #fff; font: 800 11px 'Nunito', 'Tajawal', sans-serif; text-align: center; }
+
+  /* photo */
+  .avatar { position: relative; width: 150px; height: 150px; margin: -120px auto 0; border-radius: 50%; padding: 6px; background: var(--card); box-shadow: 0 14px 30px rgba(15,31,61,.2); z-index: 2; }
+  .avatar .in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbe9fb 45%, #9fc3f0 100%); }
+  .avatar .in img { position: absolute; left: 50%; bottom: 0; width: 118%; transform: translateX(-50%); display: block; }
 
   .name { text-align: center; padding: 14px 20px 0; }
-  .name h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 900; }
+  .name h1 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 900; }
   .name h1 span { color: var(--blue); white-space: nowrap; }
   @media (prefers-color-scheme: dark) { .name h1 span { color: #6fa8ff; } }
-  .name p { margin: 6px 0 0; color: var(--muted); font-weight: 700; font-size: 14px; }
-
-  /* quick actions */
-  .quick { display: flex; justify-content: center; gap: 12px; padding: 20px 16px 6px; }
-  .qa { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; text-decoration: none; transition: transform .15s; box-shadow: 0 8px 18px rgba(15,31,61,.14); }
-  .qa:active { transform: scale(.92); }
-  .qa svg { width: 28px; height: 28px; }
-  .qa.call { background: var(--blue); } .qa.wa { background: #25d366; } .qa.mail { background: #ea4335; }
-  .qa.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .name p { margin: 6px 0 0; color: var(--muted); font-weight: 700; font-size: 15px; }
 
   /* list */
-  .list { padding: 14px 16px 4px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: var(--row); text-decoration: none; color: var(--ink); border: 1px solid var(--line); }
+  .list { padding: 20px 16px 4px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: var(--row); text-decoration: none; color: var(--ink); border: 1px solid var(--line); transition: transform .12s; }
+  .row:active { transform: scale(.98); }
   .row .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; }
   .row .ic svg { width: 24px; height: 24px; }
   .row .t { flex: 1; min-width: 0; }
   .row .l { display: block; font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+  html[lang="ar"] .row .l { letter-spacing: 0; font-size: 13px; }
   .row .v { display: block; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .go { color: var(--muted); flex: none; width: 18px; height: 18px; }
+  html[dir="rtl"] .row .go { transform: scaleX(-1); }
 
   /* buttons */
   .acts { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 16px; }
@@ -65,88 +74,111 @@
   .btn.share { width: 54px; background: var(--row); color: var(--ink); border: 1px solid var(--line); }
   .btn svg { width: 22px; height: 22px; }
 
-  /* qr */
-  .qr { margin: 4px 16px 0; padding: 18px; border-radius: 22px; background: var(--row); border: 1px solid var(--line); display: flex; align-items: center; gap: 16px; }
-  .qr .box { width: 116px; height: 116px; flex: none; background: #fff; border-radius: 14px; padding: 8px; }
-  .qr .box svg { width: 100%; height: 100%; display: block; }
-  .qr b { display: block; font-size: 16px; } .qr span { color: var(--muted); font-size: 13px; font-weight: 700; }
-
-  .app { display: flex; align-items: center; gap: 12px; margin: 14px 16px 0; padding: 12px 14px; border-radius: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, color-mix(in srgb, var(--green) 14%, var(--card)), color-mix(in srgb, var(--blue) 12%, var(--card))); }
+  .app { display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 12px 14px; border-radius: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, color-mix(in srgb, var(--green) 14%, var(--card)), color-mix(in srgb, var(--blue) 12%, var(--card))); }
   .app img { width: 48px; height: 48px; }
   .app .w { color: var(--blue); } .app .r { color: var(--green); }
   .app small { display: block; color: var(--muted); font-weight: 700; }
   footer { text-align: center; color: var(--muted); font-size: 12px; font-weight: 700; padding: 18px 0 22px; }
-  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; background: var(--ink); color: var(--card); padding: 10px 18px; border-radius: 14px; font-weight: 800; transition: .25s; pointer-events: none; }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; background: var(--ink); color: var(--card); padding: 10px 18px; border-radius: 14px; font-weight: 800; transition: .25s; pointer-events: none; z-index: 20; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* video player */
+  .player { position: fixed; inset: 0; z-index: 10; background: rgba(3,10,25,.92); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .player.on { display: flex; }
+  .player video { max-width: 100%; max-height: 100%; aspect-ratio: 9 / 16; border-radius: 22px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .player .x { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
 <main class="card">
   <div class="hero">
-    <a class="brand" href="../"><img src="logo.png" alt="">WorkRoster</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="ar">عربي</button>
+      <button type="button" data-l="en">EN</button>
+    </div>
+    <button class="vid" id="vidBtn" type="button" aria-label="Play WorkRoster video">
+      <span class="play"><svg viewBox="0 0 24 24" fill="#0b4fb3"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></span>
+      <small data-t="video"></small>
+    </button>
     <svg class="wave" viewBox="0 0 420 60" preserveAspectRatio="none"><path d="M0 34 C 90 0, 170 64, 260 30 S 380 6, 420 22 L420 60 L0 60 Z" fill="var(--card)"/></svg>
   </div>
 
-  <div class="avatar"><div class="in">MH</div><img src="logo.png" alt="WorkRoster"></div>
+  <div class="avatar"><div class="in"><img src="photo.png" alt="Mustafa Hilal AL-Omairi"></div></div>
   <div class="name">
-    <h1>Mustafa Hilal <span>AL-Omairi</span></h1>
-    <p>مصطفى هلال العميري</p>
+    <h1 id="nm"></h1>
+    <p id="nm2"></p>
   </div>
-
-  <nav class="quick" aria-label="Quick contact">
-    <a class="qa call" href="tel:+96892077480" aria-label="Call"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
-    <a class="qa wa" href="https://api.whatsapp.com/send?phone=96892077480" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
-    <a class="qa ig" href="https://www.instagram.com/2ms_7/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></a>
-    <a class="qa mail" href="mailto:bennewton.apps@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm9 7.3L4 7.2V17h16V7.2l-8 5.1zM4.6 7l7.4 4.7L19.4 7H4.6z"/></svg></a>
-  </nav>
 
   <section class="list">
     <a class="row" href="tel:+96892077480">
       <span class="ic" style="background:color-mix(in srgb,var(--blue) 14%,transparent)"><svg viewBox="0 0 24 24" fill="#0b4fb3"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
-      <span class="t"><span class="l">Mobile</span><span class="v" dir="ltr">+968 9207 7480</span></span>
+      <span class="t"><span class="l" data-t="mobile"></span><span class="v" dir="ltr">+968 9207 7480</span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="row" href="https://api.whatsapp.com/send?phone=96892077480">
       <span class="ic" style="background:rgba(37,211,102,.16)"><svg viewBox="0 0 24 24" fill="#1fb855"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
-      <span class="t"><span class="l">WhatsApp</span><span class="v">Chat with me</span></span>
+      <span class="t"><span class="l" data-t="wa"></span><span class="v" data-t="chat"></span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="row" href="mailto:bennewton.apps@gmail.com">
       <span class="ic" style="background:rgba(234,67,53,.14)"><svg viewBox="0 0 24 24" fill="#ea4335"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm9 7.3L4 7.2V17h16V7.2l-8 5.1zM4.6 7l7.4 4.7L19.4 7H4.6z"/></svg></span>
-      <span class="t"><span class="l">Email</span><span class="v">bennewton.apps@gmail.com</span></span>
+      <span class="t"><span class="l" data-t="email"></span><span class="v" dir="ltr">bennewton.apps@gmail.com</span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="row" href="https://www.instagram.com/2ms_7/">
       <span class="ic" style="background:rgba(214,36,159,.13)"><svg viewBox="0 0 24 24" fill="none" stroke="#d6249f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#d6249f" stroke="none"/></svg></span>
-      <span class="t"><span class="l">Instagram</span><span class="v">@2ms_7</span></span>
+      <span class="t"><span class="l" data-t="ig"></span><span class="v" dir="ltr">@2ms_7</span></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
   </section>
 
   <div class="acts">
-    <a class="btn save" href="mustafa.vcf" download="Mustafa Hilal AL-Omairi.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 016-6h2a6 6 0 016 6v1M19 8v6M16 11h6"/></svg>Save Contact · حفظ الرقم</a>
-    <button class="btn share" id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+    <a class="btn save" href="mustafa.vcf" download="Mustafa Hilal AL-Omairi.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 016-6h2a6 6 0 016 6v1M19 8v6M16 11h6"/></svg><span data-t="save"></span></a>
+    <button class="btn share" id="share" type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
   </div>
 
-  <div class="qr"><div class="box" id="qr"></div><div><b>Scan to connect</b><span>امسح الرمز لفتح البطاقة على جوالك</span></div></div>
+  <a class="app" href="../"><img src="logo.png" alt=""><div><b dir="ltr"><span class="w">Work</span><span class="r">Roster</span></b><small data-t="app"></small></div></a>
 
-  <a class="app" href="../"><img src="logo.png" alt=""><div><b><span class="w">Work</span><span class="r">Roster</span></b><small>Shift calendar app · تطبيق جدول الشفتات</small></div></a>
-
-  <footer>© 2026 Mustafa Hilal AL-Omairi</footer>
+  <footer data-t="foot"></footer>
 </main>
+
+<div class="player" id="player">
+  <button class="x" id="close" type="button" aria-label="Close">×</button>
+  <video id="video" src="promo.mp4" poster="promo-poster.jpg" playsinline controls preload="none"></video>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
-  // QR of this page (so the card can be shown and scanned from your own phone)
-  (function () {
-    try {
-      const url = location.href.split('#')[0].split('?')[0];
-      const q = qrcode(0, 'M'); q.addData(url); q.make();
-      const n = q.getModuleCount(); let d = '';
-      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
-      document.getElementById('qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#0f1f3d"/></svg>`;
-    } catch (e) { document.querySelector('.qr').style.display = 'none'; }
-  })();
+  const T = {
+    en: { name: 'Mustafa Hilal <span>AL-Omairi</span>', name2: 'مصطفى هلال العميري', video: 'Watch', mobile: 'Mobile', wa: 'WhatsApp', chat: 'Chat with me',
+          email: 'Email', ig: 'Instagram', save: 'Save Contact', app: 'Shift calendar app', foot: '© 2026 Mustafa Hilal AL-Omairi', copied: 'Link copied' },
+    ar: { name: 'مصطفى هلال <span>العميري</span>', name2: 'Mustafa Hilal AL-Omairi', video: 'شاهد', mobile: 'الجوال', wa: 'واتساب', chat: 'راسلني على واتساب',
+          email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'حفظ جهة الاتصال', app: 'تطبيق جدول الشفتات', foot: '© 2026 مصطفى هلال العميري', copied: 'تم نسخ الرابط' },
+  };
+  let L;
+  function setLang(l) {
+    L = T[l] ? l : 'en';
+    try { localStorage.setItem('card.lang', L); } catch (e) {}
+    const t = T[L], h = document.documentElement;
+    h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('nm').innerHTML = t.name;
+    document.getElementById('nm2').textContent = t.name2;
+    document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  }
+  let saved = null; try { saved = localStorage.getItem('card.lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+  // promo video: plays only when tapped
+  const player = document.getElementById('player'), video = document.getElementById('video');
+  document.getElementById('vidBtn').onclick = () => { player.classList.add('on'); video.currentTime = 0; video.play().catch(() => {}); };
+  const close = () => { video.pause(); player.classList.remove('on'); };
+  document.getElementById('close').onclick = close;
+  player.onclick = e => { if (e.target === player) close(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
   const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
   document.getElementById('share').onclick = async () => {
-    const data = { title: 'Mustafa Hilal AL-Omairi', text: 'Mustafa Hilal AL-Omairi', url: location.href };
-    try { if (navigator.share) return await navigator.share(data); await navigator.clipboard.writeText(location.href); toast('Link copied · تم نسخ الرابط'); }
+    const url = location.href.split('#')[0].split('?')[0];
+    const data = { title: 'Mustafa Hilal AL-Omairi', text: 'Mustafa Hilal AL-Omairi', url };
+    try { if (navigator.share) return await navigator.share(data); await navigator.clipboard.writeText(url); toast(T[L].copied); }
     catch (e) { /* cancelled */ }
   };
 </script>
