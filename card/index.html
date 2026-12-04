@@ -4,79 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mustafa Hilal AL-Omairi</title>
-<meta name="description" content="Mustafa Hilal AL-Omairi – contact card">
+<meta name="description" content="Mustafa Hilal AL-Omairi – contact card · WorkRoster">
 <meta name="theme-color" content="#d8f0f7">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts/tajawal.css">
 <style>
-  :root { --panel: #ffffff; --row: #f3f9fc; --line: #dcebf3; --text: #0f1f3d; --muted: #5b6b86; --accent: #1e7be0; --blue: #0b4fb3; --green: #22b07d; --grad: linear-gradient(90deg, #22b07d, #1e7be0 55%, #0b4fb3); }
+  :root { --text: #0f1f3d; --muted: #5b6b86; --blue: #0b4fb3; --blue2: #1e7be0; --green: #22b07d; --grad: linear-gradient(90deg, #22b07d, #1e7be0 55%, #0b4fb3); }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: 'Barlow', 'Tajawal', system-ui, sans-serif; background: radial-gradient(circle at 0% 0%, #e8f8fc 0%, transparent 50%), radial-gradient(circle at 100% 100%, #d4ecf6 0%, transparent 55%), #e3f3f9; color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 14px 12px 30px; }
+  body { font-family: 'Barlow', 'Tajawal', system-ui, sans-serif; color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 14px 12px 110px;
+    background: radial-gradient(circle at 0% 0%, #e8f8fc 0%, transparent 50%), radial-gradient(circle at 100% 100%, #d4ecf6 0%, transparent 55%), #e3f3f9; }
   html[lang="ar"] body { font-family: 'Tajawal', 'Barlow', system-ui, sans-serif; }
-  .card { align-self: flex-start; position: relative; width: 100%; max-width: 420px; background: var(--panel); border-radius: 28px; overflow: hidden; box-shadow: 0 26px 60px rgba(11,79,179,.16); }
+  .card { align-self: flex-start; position: relative; width: 100%; max-width: 420px; background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 26px 60px rgba(11,79,179,.16); }
 
-  /* light hero with the logo */
-  .hero { position: relative; padding: 46px 20px 92px; text-align: center; overflow: hidden; background: radial-gradient(circle at 50% 30%, #f4fcff 0%, #dff3f9 50%, #c6e8f2 100%); }
+  /* ① hero: logo + video */
+  .hero { position: relative; height: 380px; padding: 38px 20px 0; text-align: center; overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, #f4fcff 0%, #dff3f9 50%, #c2e6f1 100%); }
   .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; }
-  .hero::before { width: 150px; height: 150px; left: -60px; bottom: 40px; background: rgba(120,200,225,.45); }
-  .hero::after { width: 120px; height: 120px; right: -40px; top: -40px; background: rgba(240,232,220,.8); }
+  .hero::before { width: 170px; height: 170px; left: -70px; top: 150px; background: rgba(120,200,225,.45); }
+  .hero::after { width: 130px; height: 130px; right: -45px; top: -45px; background: rgba(240,232,220,.85); }
   .hero > * { position: relative; }
   .lang { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3; display: flex; padding: 3px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(11,79,179,.14); }
   .lang button { border: 0; background: none; color: var(--text); font: 700 13px 'Barlow', 'Tajawal', sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
   .lang button.on { background: var(--blue); color: #fff; }
   .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; transition: transform .15s; }
   .brand:active { transform: scale(.97); }
-  .brand img { width: 190px; height: 190px; filter: drop-shadow(0 18px 24px rgba(11,31,58,.22)); }
-  .brand .word { margin-top: 2px; font: 900 44px/1 'Nunito', sans-serif; letter-spacing: .5px; }
+  .brand img { width: 136px; height: 136px; filter: drop-shadow(0 16px 22px rgba(11,31,58,.22)); }
+  .brand .word { font: 900 38px/1 'Nunito', sans-serif; letter-spacing: .3px; }
   .brand .word .w { color: var(--blue); } .brand .word .r { color: var(--green); }
-  .watch { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 7px 18px 7px 7px; border-radius: 999px; background: #fff; color: var(--text); font-weight: 700; font-size: 15px; text-decoration: none;
-    box-shadow: 0 8px 22px rgba(11,31,58,.16); }
-  html[dir="rtl"] .watch { padding: 7px 7px 7px 18px; }
+  .tag { margin: 8px auto 0; max-width: 300px; font: 700 14px/1.35 'Barlow', sans-serif; color: #24507f; letter-spacing: .2px; }
+  .watch { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; padding: 6px 16px 6px 6px; border-radius: 999px; background: #fff; color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none;
+    box-shadow: 0 8px 22px rgba(11,79,179,.16); }
+  html[dir="rtl"] .watch { padding: 6px 6px 6px 16px; }
   .watch i { width: 28px; height: 28px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; }
   .watch i svg { width: 12px; height: 12px; margin-left: 2px; }
-  .hero > .hwave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
+  .tear { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 46px; display: block; filter: drop-shadow(0 -3px 4px rgba(11,79,179,.12)); }
+
+  /* ② photo badge on the torn edge */
+  .ph { position: absolute; top: 300px; inset-inline-start: 22px; z-index: 4; width: 116px; height: 116px; border-radius: 50%; padding: 5px; background: #fff; box-shadow: 0 12px 28px rgba(11,79,179,.22); }
+  .ph .in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbeefb 45%, #a8d6ee 100%); }
+  .ph img { position: absolute; left: 50%; bottom: 0; width: 120%; transform: translateX(-50%); }
 
   /* identity */
-  .who { position: relative; display: flex; align-items: center; gap: 14px; padding: 4px 22px 0; margin-top: -6px; }
-  .who .ph { width: 74px; height: 74px; flex: none; border-radius: 50%; overflow: hidden; position: relative; border: 3px solid #fff; outline: 2px solid var(--green);
-    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbeefb 45%, #a8d6ee 100%); box-shadow: 0 8px 22px rgba(11,79,179,.22); }
-  .who .ph img { position: absolute; left: 50%; bottom: 0; width: 120%; transform: translateX(-50%); }
-  .who h1 { margin: 0; font-size: 27px; line-height: 1.15; font-weight: 700; }
-  .sub { display: flex; align-items: center; gap: 10px; margin: 14px 22px 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--green); color: var(--muted); font-size: 18px; font-weight: 500; }
-  .bar { width: 58px; height: 3px; border-radius: 3px; background: var(--grad); margin: 16px 22px 0; }
+  .who { padding: 52px 24px 0; }
+  .who h1 { margin: 0; font: 700 30px/1.15 'Playfair Display', 'Tajawal', serif; letter-spacing: .2px; }
+  html[lang="ar"] .who h1 { font-family: 'Tajawal', serif; font-weight: 800; }
+  .who .alt { margin-top: 6px; color: var(--muted); font-size: 16px; font-weight: 500; }
+  .who .co { margin-top: 4px; font-size: 15px; font-weight: 700; }
+  .who .co .w { color: var(--blue); } .who .co .r { color: var(--green); }
+
+  /* download block */
+  .get { margin: 20px 16px 0; padding: 16px; border-radius: 22px; position: relative;
+    background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; border: 2px solid transparent; box-shadow: 0 14px 30px rgba(11,79,179,.14); }
+  .get h2 { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
+  .get h2 img { width: 34px; height: 34px; }
+  .get h2 small { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .store { display: flex; align-items: center; gap: 9px; height: 54px; padding: 0 12px; border-radius: 14px; background: #0b0f17; color: #fff; text-decoration: none; transition: transform .12s; direction: ltr; }
+  .store:active { transform: scale(.97); }
+  .store svg { width: 26px; height: 26px; flex: none; }
+  .store span { display: flex; flex-direction: column; line-height: 1.05; font-family: 'Barlow', sans-serif; }
+  .store small { font-size: 10.5px; font-weight: 500; opacity: .85; letter-spacing: .2px; }
+  .store b { font-size: 17px; font-weight: 700; letter-spacing: .1px; white-space: nowrap; }
 
   /* rows */
-  .list { padding: 20px 16px 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .row { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 18px; background: var(--row); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: transform .12s, border-color .2s; }
-  .row:active { transform: scale(.98); border-color: var(--accent); }
-  .row .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 14px rgba(11,79,179,.16); }
-  .row .ic svg { width: 24px; height: 24px; }
-  .ic.call { background: linear-gradient(160deg, #1e7be0, #0b4fb3); }
-  .ic.wa { background: linear-gradient(160deg, #3ddc6f, #16a34a); }
-  .ic.mail { background: linear-gradient(160deg, #3cc8f5, #1287c9); }
-  .ic.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-  .ic.save { background: linear-gradient(160deg, #3a4d6b, #0f1f3d); }
+  .list { padding: 18px 16px 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 20px; text-decoration: none; color: var(--text); transition: transform .12s; }
+  .row:active { transform: scale(.98); }
+  .row .ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; box-shadow: 0 6px 14px rgba(11,79,179,.16); }
+  .row .ic svg { width: 26px; height: 26px; }
+  .row.call { background: #e5effd; } .row.call .ic { background: linear-gradient(160deg, #1e7be0, #0b4fb3); }
+  .row.wa { background: #e3f7ea; } .row.wa .ic { background: linear-gradient(160deg, #3ddc6f, #16a34a); }
+  .row.mail { background: #e2f4fb; } .row.mail .ic { background: linear-gradient(160deg, #3cc8f5, #1287c9); }
+  .row.ig { background: #fbe9f4; } .row.ig .ic { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
   .row .t { flex: 1; min-width: 0; }
-  .row .l { display: block; font-size: 17px; font-weight: 700; }
+  .row .l { display: block; font: 700 18px 'Playfair Display', 'Tajawal', serif; }
+  html[lang="ar"] .row .l { font-family: 'Tajawal', serif; font-weight: 800; }
   .row .v { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .go { color: var(--muted); flex: none; width: 18px; height: 18px; }
+  .row .go { color: #8a99b3; flex: none; width: 18px; height: 18px; }
   html[dir="rtl"] .row .go { transform: scaleX(-1); }
-  html[dir="rtl"] .row .v, html[dir="rtl"] .sub { text-align: right; }
+  html[dir="rtl"] .row .v { text-align: right; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; font-weight: 600; padding: 14px 0 22px; }
 
-  .dl { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 16px 0; height: 56px; border-radius: 18px; text-decoration: none; color: #fff; font-weight: 800; font-size: 17px;
-    background: var(--grad); box-shadow: 0 12px 26px rgba(11,79,179,.28); transition: transform .12s; }
-  .dl:active { transform: scale(.98); }
-  .dl svg { width: 24px; height: 24px; }
-  .dl small { font-weight: 600; opacity: .85; font-size: 13px; }
-
-  /* dotted footer wave */
-  .foot { position: relative; height: 84px; margin-top: 18px; overflow: hidden; }
-  .foot .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(30,123,224,.4) 1.1px, transparent 1.4px); background-size: 7px 7px;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 70%); mask-image: linear-gradient(180deg, transparent 0%, #000 70%); opacity: .7; }
-  .foot svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 60px; }
+  /* floating bar */
+  .dock { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10; width: min(396px, calc(100% - 32px));
+    display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 999px; background: rgba(255,255,255,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 14px 36px rgba(11,79,179,.22); }
+  .dock .share { width: 50px; height: 50px; flex: none; border-radius: 50%; border: 0; display: grid; place-items: center; background: #eef5fb; color: var(--text); cursor: pointer; }
+  .dock .share svg { width: 22px; height: 22px; }
+  .dock .add { flex: 1; height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-inline: 20px 6px; border-radius: 999px; background: var(--grad); color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; }
+  .dock .add i { width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .dock .add i svg { width: 20px; height: 20px; }
+  .toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); opacity: 0; background: var(--text); color: #fff; padding: 10px 18px; border-radius: 14px; font-weight: 700; transition: .25s; pointer-events: none; z-index: 20; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -90,76 +111,86 @@
       <img src="logo.png" alt="WorkRoster">
       <span class="word" dir="ltr"><span class="w">Work</span><span class="r">Roster</span></span>
     </a>
-    <div><a class="watch" href="video.html"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></i><span data-t="video"></span></a></div>
-    <svg class="hwave" viewBox="0 0 420 70" preserveAspectRatio="none">
-      <defs><linearGradient id="wrg" x1="0" x2="1"><stop offset="0" stop-color="#22b07d"/><stop offset=".55" stop-color="#1e7be0"/><stop offset="1" stop-color="#0b4fb3"/></linearGradient></defs>
-      <path d="M0 40 C 110 10, 230 62, 420 18 L420 70 L0 70 Z" fill="var(--panel)"/>
-      <path d="M0 40 C 110 10, 230 62, 420 18" fill="none" stroke="url(#wrg)" stroke-width="3"/>
-      <path d="M0 50 C 120 22, 240 70, 420 30" fill="none" stroke="url(#wrg)" stroke-opacity=".35" stroke-width="1.5"/>
-    </svg>
+    <p class="tag" dir="ltr">Smart Shift Calendar - Your Shifts, Simplified.</p>
+    <a class="watch" href="video.html"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></i><span data-t="video"></span></a>
+    <svg class="tear" viewBox="0 0 420 46" preserveAspectRatio="none"><path d="M0 30 L14 26 L26 31 L40 22 L55 27 L68 20 L82 25 L97 17 L110 23 L124 15 L139 21 L152 12 L168 19 L181 11 L196 18 L210 9 L224 16 L238 8 L253 14 L266 7 L281 13 L295 6 L309 12 L323 5 L338 11 L351 4 L366 10 L380 3 L394 9 L408 2 L420 6 L420 46 L0 46 Z" fill="#fff"/></svg>
   </div>
+
+  <div class="ph"><div class="in"><img src="photo.png" alt="Mustafa Hilal AL-Omairi"></div></div>
 
   <div class="who">
-    <div class="ph"><img src="photo.png" alt=""></div>
     <h1 id="nm"></h1>
+    <div class="alt" id="nm2"></div>
+    <div class="co"><bdi dir="ltr"><span class="w">Work</span><span class="r">Roster</span></bdi></div>
   </div>
-  <div class="sub" id="nm2"></div>
-  <div class="bar"></div>
 
-  <section class="list">
-    <a class="row" href="tel:+96892077480">
-      <span class="ic call"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
-      <span class="t"><span class="l" data-t="call"></span><span class="v" dir="ltr">+968 9207 7480</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="row" href="https://api.whatsapp.com/send?phone=96892077480">
-      <span class="ic wa"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
-      <span class="t"><span class="l" data-t="wa"></span><span class="v" data-t="chat"></span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="row" href="mailto:bennewton.apps@gmail.com">
-      <span class="ic mail"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
-      <span class="t"><span class="l" data-t="email"></span><span class="v" dir="ltr">bennewton.apps@gmail.com</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="row" href="https://www.instagram.com/2ms_7/">
-      <span class="ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>
-      <span class="t"><span class="l" data-t="ig"></span><span class="v" dir="ltr">@2ms_7</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="row" href="mustafa.vcf" download="Mustafa Hilal AL-Omairi.vcf">
-      <span class="ic save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 016-6h2a6 6 0 016 6v1M19 8v6M16 11h6"/></svg></span>
-      <span class="t"><span class="l" data-t="save"></span><span class="v" data-t="saveSub"></span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
+  <section class="get">
+    <h2><img src="logo.png" alt=""><span><span data-t="dl"></span><small data-t="dlSub"></small></span></h2>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/workroster/id6763448277">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M16.37 12.73c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.59-2.77-1.8-3.37-1.83-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.04-.8-1.56.02-3 .91-3.8 2.31-1.63 2.82-.42 6.98 1.16 9.27.78 1.12 1.7 2.37 2.9 2.33 1.17-.05 1.61-.75 3.02-.75 1.41 0 1.81.75 3.04.73 1.26-.02 2.05-1.13 2.81-2.26.89-1.3 1.25-2.56 1.27-2.62-.03-.01-2.43-.93-2.45-3.72zM14.05 5.89c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.39-.6.69-1.12 1.79-.98 2.85 1.03.08 2.09-.53 2.73-1.3z"/></svg>
+        <span><small>Download on the</small><b>App Store</b></span></a>
+      <a class="store" href="../">
+        <svg viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7z"/><path fill="#ffce00" d="M16 15.3l-3.1-3.3 3.1-3.3 3.7 2.1c1.1.6 1.1 1.6 0 2.3z"/><path fill="#ff3a44" d="M16 15.3L12.9 12l-9.3 9.7c.4.4 1 .4 1.6.1z"/><path fill="#00f076" d="M16 8.7L5.2 2.2c-.6-.4-1.3-.3-1.6.1l9.3 9.7z"/></svg>
+        <span><small data-t="andSmall"></small><b>Android</b></span></a>
+    </div>
   </section>
 
-  <a class="dl" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="dl"></span><small data-t="dlSub"></small></a>
-
-  <div class="foot">
-    <div class="dots"></div>
-    <svg viewBox="0 0 420 60" preserveAspectRatio="none">
-      <path d="M0 40 C 120 10, 260 58, 420 24" fill="none" stroke="url(#wrg)" stroke-width="2.5"/>
-      <path d="M0 50 C 130 24, 270 66, 420 36" fill="none" stroke="url(#wrg)" stroke-opacity=".35" stroke-width="1.5"/>
-    </svg>
-  </div>
+  <section class="list">
+    <a class="row call" href="tel:+96892077480">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+      <span class="t"><span class="l" data-t="call"></span><span class="v" dir="ltr">+968 9207 7480</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="row wa" href="https://api.whatsapp.com/send?phone=96892077480">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
+      <span class="t"><span class="l" data-t="wa"></span><span class="v" data-t="chat"></span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="row mail" href="mailto:bennewton.apps@gmail.com">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
+      <span class="t"><span class="l" data-t="email"></span><span class="v" dir="ltr">bennewton.apps@gmail.com</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="row ig" href="https://www.instagram.com/2ms_7/">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>
+      <span class="t"><span class="l" data-t="ig"></span><span class="v" dir="ltr">@2ms_7</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
+  </section>
+  <footer dir="ltr">© 2026 WorkRoster</footer>
 </main>
+
+<div class="dock">
+  <button class="share" id="share" type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
+  <a class="add" href="mustafa.vcf" download="Mustafa Hilal AL-Omairi.vcf"><span data-t="save"></span><i><svg viewBox="0 0 24 24" fill="none" stroke="#0b4fb3" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></a>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
   const T = {
-    en: { name: 'Mustafa Hilal AL-Omairi', name2: 'مصطفى هلال العميري', video: 'Tap to watch the film', call: 'Call', wa: 'WhatsApp', chat: 'Chat with me directly',
-          email: 'Email', ig: 'Instagram', save: 'Save Contact', saveSub: 'Add me to your phone', dl: 'Download WorkRoster', dlSub: '· Free' },
-    ar: { name: 'مصطفى هلال العميري', name2: 'Mustafa Hilal AL-Omairi', video: 'اضغط لمشاهدة الفيديو', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة',
-          email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'حفظ جهة الاتصال', saveSub: 'أضف رقمي إلى جوالك', dl: 'حمّل WorkRoster', dlSub: '· مجانًا' },
+    en: { name: 'Mustafa Hilal AL-Omairi', name2: 'مصطفى هلال العميري', video: 'Tap to watch the film', dl: 'Get the WorkRoster app', dlSub: 'Free on iPhone and Android',
+          andSmall: 'Download for', call: 'Call', wa: 'WhatsApp', chat: 'Chat with me directly', email: 'Email', ig: 'Instagram', save: 'Add to Contacts', copied: 'Link copied' },
+    ar: { name: 'مصطفى هلال العميري', name2: 'Mustafa Hilal AL-Omairi', video: 'اضغط لمشاهدة الفيديو', dl: 'حمّل تطبيق WorkRoster', dlSub: 'مجانًا على آيفون وأندرويد',
+          andSmall: 'Download for', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة', email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'أضف إلى جهات الاتصال', copied: 'تم نسخ الرابط' },
   };
+  let L;
   function setLang(l) {
-    l = T[l] ? l : 'en';
-    try { localStorage.setItem('card.lang', l); } catch (e) {}
-    const t = T[l], h = document.documentElement;
-    h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
+    L = T[l] ? l : 'en';
+    try { localStorage.setItem('card.lang', L); } catch (e) {}
+    const t = T[L], h = document.documentElement;
+    h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('nm').textContent = t.name;
     document.getElementById('nm2').textContent = t.name2;
     document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
-    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   }
   let saved = null; try { saved = localStorage.getItem('card.lang'); } catch (e) {}
   setLang(new URLSearchParams(location.search).get('lang') || saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
   document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+  const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+  document.getElementById('share').onclick = async () => {
+    const url = location.href.split('#')[0].split('?')[0];
+    try { if (navigator.share) return await navigator.share({ title: 'Mustafa Hilal AL-Omairi', url }); await navigator.clipboard.writeText(url); toast(T[L].copied); }
+    catch (e) { /* cancelled */ }
+  };
 </script>
 </body>
 </html>
