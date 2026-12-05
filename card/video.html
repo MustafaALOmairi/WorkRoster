@@ -38,7 +38,7 @@
   <div class="brand" dir="ltr"><img src="logo.png" alt=""><span><span class="w">Work</span><span class="r">Roster</span></span></div>
 </header>
 <div class="stage">
-  <video id="v" src="promo.mp4" poster="promo-poster.jpg" playsinline controls preload="auto"></video>
+  <video id="v" src="../app-tour.mp4" poster="../app-tour-poster.jpg" playsinline controls preload="auto"></video>
   <button class="sound" id="sound" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><span data-t="sound"></span></button>
 </div>
 <script>
@@ -49,7 +49,6 @@
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
   // try to play with sound; if the browser blocks it, play muted and offer a sound button
   const v = document.getElementById('v'), btn = document.getElementById('sound');
-  if (new URLSearchParams(location.search).get('v') === 'tour') { v.poster = '../app-tour-poster.jpg'; v.src = '../app-tour.mp4'; }
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); btn.classList.add('on'); });
   btn.onclick = () => { v.muted = false; v.play(); btn.classList.remove('on'); };
   v.addEventListener('volumechange', () => { if (!v.muted) btn.classList.remove('on'); });

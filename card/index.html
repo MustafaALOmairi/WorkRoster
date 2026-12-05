@@ -86,24 +86,6 @@
   .row .go { color: #8a99b3; flex: none; width: 18px; height: 18px; }
   html[dir="rtl"] .row .go { transform: scaleX(-1); }
   html[dir="rtl"] .row .v { text-align: right; }
-  /* about the app */
-  .about { margin: 12px 16px 0; padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(160deg, #f3fbfe, #e6f4fb); }
-  .sh { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 700 21px 'Playfair Display', 'Tajawal', serif; }
-  html[lang="ar"] .sh { font-family: 'Tajawal', serif; font-weight: 800; }
-  .sh::before { content: ''; width: 6px; height: 22px; border-radius: 3px; background: var(--grad); }
-  .about p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.5; font-weight: 500; }
-  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .feat { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 4px 12px rgba(11,79,179,.08); font-size: 14px; font-weight: 700; line-height: 1.2; }
-  .feat i { width: 36px; height: 36px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--grad); }
-  .feat i svg { width: 19px; height: 19px; }
-  .tour { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px; border-radius: 18px; background: #fff; color: var(--text); text-decoration: none; box-shadow: 0 6px 16px rgba(11,79,179,.12); transition: transform .12s; }
-  .tour:active { transform: scale(.98); }
-  .tour img { width: 54px; height: 72px; object-fit: cover; border-radius: 10px; flex: none; }
-  .tour .tt { flex: 1; min-width: 0; } .tour b { display: block; font-size: 16px; font-weight: 800; } .tour small { display: block; color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 2px; }
-  .tour i { width: 40px; height: 40px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; flex: none; }
-  .tour i svg { width: 15px; height: 15px; margin-left: 2px; }
-  .about .note { margin: 12px 0 0; font-size: 13px; text-align: center; color: #24507f; font-weight: 700; }
-
   /* PRO */
   .pro { margin: 14px 16px 0; padding: 20px 18px 18px; border-radius: 24px; position: relative; overflow: hidden; color: #fff;
     background: radial-gradient(circle at 100% 0%, rgba(34,176,125,.45), transparent 55%), linear-gradient(150deg, #0d1f3f, #0b4fb3); box-shadow: 0 16px 34px rgba(11,31,63,.3); }
@@ -176,21 +158,6 @@
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
   </section>
 
-  <section class="about">
-    <h2 class="sh" data-t="aboutH"></h2>
-    <p data-t="aboutP"></p>
-    <div class="feats">
-      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span data-t="f1"></span></div>
-      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 12h8.5"/></svg></i><span data-t="f2"></span></div>
-      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 20h16M6 20c0-5 2.5-9 6-11M12 9c3 1 5 4 5 7"/><circle cx="16" cy="6" r="2.5"/></svg></i><span data-t="f3"></span></div>
-      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></i><span data-t="f4"></span></div>
-      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i><span data-t="f5"></span></div>
-      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg></i><span data-t="f6"></span></div>
-    </div>
-    <p class="note" data-t="aboutNote"></p>
-    <a class="tour" href="video.html?v=tour"><img src="../app-tour-poster.jpg" alt=""><span class="tt"><b data-t="tourT"></b><small data-t="tourS"></small></span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></i></a>
-  </section>
-
   <section class="get">
     <h2><img src="logo.png" alt=""><span><span data-t="dl"></span><small data-t="dlSub"></small></span></h2>
     <div class="stores">
@@ -227,14 +194,14 @@
 
 <script>
   const T = {
-    en: { name: 'Mustafa Hilal AL-Omairi', name2: 'App Developer & Programmer', video: 'Tap to watch the film', dl: 'Get the WorkRoster app', dlSub: 'Free on iPhone and Android',
+    en: { name: 'Mustafa Hilal AL-Omairi', name2: 'App Developer & Programmer', video: 'Watch the app tour', dl: 'Get the WorkRoster app', dlSub: 'Free on iPhone and Android',
           andSmall: 'Download for', call: 'Call', wa: 'WhatsApp', chat: 'Chat with me directly', email: 'Email', ig: 'Instagram', save: 'Add to Contacts', copied: 'Link copied',
           aboutH: 'About the app', aboutP: 'WorkRoster keeps your shifts, leave and working hours in one clear calendar. Know your shift today and tomorrow, and track your overtime month by month.',
           f1: 'Shift calendar', f2: 'Interactive ring calendar', f3: 'Leave & holidays', f4: 'Overtime hours', f5: 'Remote work days', f6: 'Reminders',
           aboutNote: 'No account · No ads · Your data stays on your phone', tourT: 'Watch the app tour', tourS: 'Every feature in 2 minutes (Arabic)',
           proH: 'WorkRoster PRO for supervisors & team leaders', p1: "The whole team's schedule and who is on leave each day", p2: 'Approve leave and remote-work requests',
           p3: 'Spot coverage gaps before they happen', p4: 'PDF & Excel reports · Sign in with Google or Apple', order: 'Order now', orderMsg: "Hi, I'd like to order WorkRoster PRO" },
-    ar: { name: 'مصطفى هلال العميري', name2: 'مطوّر ومبرمج تطبيقات', video: 'اضغط لمشاهدة الفيديو', dl: 'حمّل تطبيق WorkRoster', dlSub: 'مجانًا على آيفون وأندرويد',
+    ar: { name: 'مصطفى هلال العميري', name2: 'مطوّر ومبرمج تطبيقات', video: 'شاهد جولة في التطبيق', dl: 'حمّل تطبيق WorkRoster', dlSub: 'مجانًا على آيفون وأندرويد',
           andSmall: 'Download for', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة', email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'أضف إلى جهات الاتصال', copied: 'تم نسخ الرابط',
           aboutH: 'حول التطبيق', aboutP: 'WorkRoster يجمع شفتاتك وإجازاتك وساعات عملك في تقويم واحد واضح. اعرف شفتك اليوم وبكرة، وتابع العمل الإضافي شهرًا بشهر.',
           f1: 'تقويم الشفتات', f2: 'تقويم دائري تفاعلي', f3: 'الإجازات والعطل', f4: 'العمل الإضافي', f5: 'العمل عن بعد', f6: 'التنبيهات',
