@@ -36,7 +36,7 @@
   <section class="sec" id="video">
     <h2>شاهد التطبيق</h2>
     <p class="sub">جولة على كل مزايا WorkRoster، بالصوت وفي دقيقتين.</p>
-    <div class="vlang" role="group" aria-label="لغة الفيديو"><button type="button" data-v="ar" class="on">العربية</button><button type="button" data-v="en" lang="en">English</button></div>
+    <div class="vlang" role="group" aria-label="لغة الفيديو" data-for="tour" data-ar="app-tour.mp4|app-tour-poster.jpg" data-en="app-tour-en.mp4|app-tour-en-poster.jpg"><button type="button" data-v="ar" class="on">العربية</button><button type="button" data-v="en" lang="en">English</button></div>
     <div class="vwrap"><video id="tour" src="app-tour.mp4" poster="app-tour-poster.jpg" controls playsinline preload="none"></video></div>
   </section>
 
@@ -65,7 +65,8 @@
     </div>
     <h3 class="vtitle">شاهد WorkRoster PRO</h3>
     <p class="sub" style="text-align:center">الموظفون ينضمون من التطبيق المجاني، والمشرف يدير الفريق كامل من PRO.</p>
-    <div class="vwrap"><video src="pro-tour.mp4" poster="pro-tour-poster.jpg" controls playsinline preload="none"></video></div>
+    <div class="vlang" role="group" aria-label="لغة الفيديو" data-for="protour" data-ar="pro-tour.mp4|pro-tour-poster.jpg" data-en="pro-tour-en.mp4|pro-tour-en-poster.jpg"><button type="button" data-v="ar" class="on">العربية</button><button type="button" data-v="en" lang="en">English</button></div>
+    <div class="vwrap"><video id="protour" src="pro-tour.mp4" poster="pro-tour-poster.jpg" controls playsinline preload="none"></video></div>
   </section>
 </main>
 
@@ -77,11 +78,13 @@
 </div></footer>
 <script>
   (function () {
-    var v = document.getElementById('tour'), bs = document.querySelectorAll('.vlang button');
-    var src = { ar: ['app-tour.mp4', 'app-tour-poster.jpg'], en: ['app-tour-en.mp4', 'app-tour-en-poster.jpg'] };
-    function pick(l) { if (v.getAttribute('src') === src[l][0]) return; v.pause(); v.poster = src[l][1]; v.src = src[l][0]; bs.forEach(function (b) { b.classList.toggle('on', b.dataset.v === l); }); }
-    bs.forEach(function (b) { b.onclick = function () { pick(b.dataset.v); }; });
-    if (!(navigator.language || '').toLowerCase().startsWith('ar')) pick('en');
+    var en = !(navigator.language || '').toLowerCase().startsWith('ar');
+    document.querySelectorAll('.vlang').forEach(function (g) {
+      var v = document.getElementById(g.dataset.for), bs = g.querySelectorAll('button');
+      function pick(l) { var f = g.dataset[l].split('|'); if (v.getAttribute('src') === f[0]) return; v.pause(); v.poster = f[1]; v.src = f[0]; bs.forEach(function (b) { b.classList.toggle('on', b.dataset.v === l); }); }
+      bs.forEach(function (b) { b.onclick = function () { pick(b.dataset.v); }; });
+      if (en) pick('en');
+    });
   })();
 </script>
 </body>
