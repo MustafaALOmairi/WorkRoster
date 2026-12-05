@@ -86,6 +86,33 @@
   .row .go { color: #8a99b3; flex: none; width: 18px; height: 18px; }
   html[dir="rtl"] .row .go { transform: scaleX(-1); }
   html[dir="rtl"] .row .v { text-align: right; }
+  /* about the app */
+  .about { margin: 12px 16px 0; padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(160deg, #f3fbfe, #e6f4fb); }
+  .sh { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 700 21px 'Playfair Display', 'Tajawal', serif; }
+  html[lang="ar"] .sh { font-family: 'Tajawal', serif; font-weight: 800; }
+  .sh::before { content: ''; width: 6px; height: 22px; border-radius: 3px; background: var(--grad); }
+  .about p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.5; font-weight: 500; }
+  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .feat { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 4px 12px rgba(11,79,179,.08); font-size: 14px; font-weight: 700; line-height: 1.2; }
+  .feat i { width: 36px; height: 36px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--grad); }
+  .feat i svg { width: 19px; height: 19px; }
+  .about .note { margin: 12px 0 0; font-size: 13px; text-align: center; color: #24507f; font-weight: 700; }
+
+  /* PRO */
+  .pro { margin: 14px 16px 0; padding: 20px 18px 18px; border-radius: 24px; position: relative; overflow: hidden; color: #fff;
+    background: radial-gradient(circle at 100% 0%, rgba(34,176,125,.45), transparent 55%), linear-gradient(150deg, #0d1f3f, #0b4fb3); box-shadow: 0 16px 34px rgba(11,31,63,.3); }
+  .pro::after { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; inset-inline-end: -60px; bottom: -80px; border: 26px solid rgba(255,255,255,.06); }
+  .pro > * { position: relative; z-index: 1; }
+  .pro .top { display: flex; align-items: center; gap: 12px; }
+  .pro .top img { width: 58px; height: 58px; flex: none; filter: drop-shadow(0 8px 14px rgba(0,0,0,.3)); }
+  .pro .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: linear-gradient(90deg, #f6c453, #f59e0b); color: #3a2400; font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+  .pro h2 { margin: 5px 0 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+  .pro ul { list-style: none; margin: 14px 0 16px; padding: 0; display: grid; gap: 8px; }
+  .pro li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; font-weight: 500; line-height: 1.35; color: #e4eefc; }
+  .pro li svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+  .order { display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border-radius: 16px; background: #fff; color: var(--blue); text-decoration: none; font-size: 17px; font-weight: 800; transition: transform .12s; }
+  .order:active { transform: scale(.97); }
+  .order svg { width: 24px; height: 24px; }
   footer { text-align: center; color: var(--muted); font-size: 12px; font-weight: 600; padding: 14px 0 22px; }
 
   /* floating bar */
@@ -143,6 +170,20 @@
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></a>
   </section>
 
+  <section class="about">
+    <h2 class="sh" data-t="aboutH"></h2>
+    <p data-t="aboutP"></p>
+    <div class="feats">
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span data-t="f1"></span></div>
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 12h8.5"/></svg></i><span data-t="f2"></span></div>
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 20h16M6 20c0-5 2.5-9 6-11M12 9c3 1 5 4 5 7"/><circle cx="16" cy="6" r="2.5"/></svg></i><span data-t="f3"></span></div>
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></i><span data-t="f4"></span></div>
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i><span data-t="f5"></span></div>
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg></i><span data-t="f6"></span></div>
+    </div>
+    <p class="note" data-t="aboutNote"></p>
+  </section>
+
   <section class="get">
     <h2><img src="logo.png" alt=""><span><span data-t="dl"></span><small data-t="dlSub"></small></span></h2>
     <div class="stores">
@@ -153,6 +194,20 @@
         <svg viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7z"/><path fill="#ffce00" d="M16 15.3l-3.1-3.3 3.1-3.3 3.7 2.1c1.1.6 1.1 1.6 0 2.3z"/><path fill="#ff3a44" d="M16 15.3L12.9 12l-9.3 9.7c.4.4 1 .4 1.6.1z"/><path fill="#00f076" d="M16 8.7L5.2 2.2c-.6-.4-1.3-.3-1.6.1l9.3 9.7z"/></svg>
         <span><small data-t="andSmall"></small><b>Android</b></span></a>
     </div>
+  </section>
+
+  <section class="pro">
+    <div class="top">
+      <img src="../emblem-pro.png" alt="">
+      <div><span class="badge">PRO</span><h2 data-t="proH"></h2></div>
+    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ee0a6" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="p1"></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ee0a6" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="p2"></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ee0a6" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="p3"></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ee0a6" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="p4"></span></li>
+    </ul>
+    <a class="order" id="order" href="https://api.whatsapp.com/send?phone=96892077480"><svg viewBox="0 0 24 24" fill="#16a34a"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="order"></span></a>
   </section>
   <footer dir="ltr">© 2026 WorkRoster</footer>
 </main>
@@ -166,9 +221,19 @@
 <script>
   const T = {
     en: { name: 'Mustafa Hilal AL-Omairi', name2: 'App Developer & Programmer', video: 'Tap to watch the film', dl: 'Get the WorkRoster app', dlSub: 'Free on iPhone and Android',
-          andSmall: 'Download for', call: 'Call', wa: 'WhatsApp', chat: 'Chat with me directly', email: 'Email', ig: 'Instagram', save: 'Add to Contacts', copied: 'Link copied' },
+          andSmall: 'Download for', call: 'Call', wa: 'WhatsApp', chat: 'Chat with me directly', email: 'Email', ig: 'Instagram', save: 'Add to Contacts', copied: 'Link copied',
+          aboutH: 'About the app', aboutP: 'WorkRoster keeps your shifts, leave and working hours in one clear calendar. Know your shift today and tomorrow, and track your overtime month by month.',
+          f1: 'Shift calendar', f2: 'Interactive ring calendar', f3: 'Leave & holidays', f4: 'Overtime hours', f5: 'Remote work days', f6: 'Reminders',
+          aboutNote: 'No account · No ads · Your data stays on your phone',
+          proH: 'WorkRoster PRO for supervisors & team leaders', p1: "The whole team's schedule and who is on leave each day", p2: 'Approve leave and remote-work requests',
+          p3: 'Spot coverage gaps before they happen', p4: 'PDF & Excel reports · Sign in with Google or Apple', order: 'Order now', orderMsg: "Hi, I'd like to order WorkRoster PRO" },
     ar: { name: 'مصطفى هلال العميري', name2: 'مطوّر ومبرمج تطبيقات', video: 'اضغط لمشاهدة الفيديو', dl: 'حمّل تطبيق WorkRoster', dlSub: 'مجانًا على آيفون وأندرويد',
-          andSmall: 'Download for', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة', email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'أضف إلى جهات الاتصال', copied: 'تم نسخ الرابط' },
+          andSmall: 'Download for', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة', email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'أضف إلى جهات الاتصال', copied: 'تم نسخ الرابط',
+          aboutH: 'حول التطبيق', aboutP: 'WorkRoster يجمع شفتاتك وإجازاتك وساعات عملك في تقويم واحد واضح. اعرف شفتك اليوم وبكرة، وتابع العمل الإضافي شهرًا بشهر.',
+          f1: 'تقويم الشفتات', f2: 'تقويم دائري تفاعلي', f3: 'الإجازات والعطل', f4: 'العمل الإضافي', f5: 'العمل عن بعد', f6: 'التنبيهات',
+          aboutNote: 'بدون حساب · بدون إعلانات · بياناتك على جوالك',
+          proH: 'WorkRoster PRO للمشرفين وقادة الفرق', p1: 'جدول الفريق كامل ومن في إجازة كل يوم', p2: 'الموافقة على طلبات الإجازة والعمل عن بعد',
+          p3: 'كشف النقص في التغطية قبل حدوثه', p4: 'تقارير PDF و Excel · دخول بحساب Google أو Apple', order: 'اطلبه الآن', orderMsg: 'أرغب في طلب WorkRoster PRO' },
   };
   let L;
   function setLang(l) {
@@ -178,6 +243,7 @@
     h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('nm').textContent = t.name;
     document.getElementById('nm2').textContent = t.name2;
+    document.getElementById('order').href = 'https://api.whatsapp.com/send?phone=96892077480&text=' + encodeURIComponent(t.orderMsg);
     document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   }
