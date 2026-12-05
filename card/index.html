@@ -91,6 +91,7 @@
     background: radial-gradient(circle at 100% 0%, rgba(34,176,125,.45), transparent 55%), linear-gradient(150deg, #0d1f3f, #0b4fb3); box-shadow: 0 16px 34px rgba(11,31,63,.3); }
   .pro::after { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; inset-inline-end: -60px; bottom: -80px; border: 26px solid rgba(255,255,255,.06); }
   .pro > * { position: relative; z-index: 1; }
+  .pro .watch.prow { margin: 0 0 12px; }
   .pro .top { display: flex; align-items: center; gap: 12px; }
   .pro .top img { width: 58px; height: 58px; flex: none; filter: drop-shadow(0 8px 14px rgba(0,0,0,.3)); }
   .pro .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: linear-gradient(90deg, #f6c453, #f59e0b); color: #3a2400; font-size: 12px; font-weight: 800; letter-spacing: 1px; }
@@ -181,6 +182,7 @@
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ee0a6" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="p3"></span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ee0a6" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="p4"></span></li>
     </ul>
+    <a class="watch prow" href="video.html?v=pro"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 001.5.86l12.4-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg></i><span data-t="watchPro"></span></a>
     <a class="order" id="order" href="https://api.whatsapp.com/send?phone=96892077480"><svg viewBox="0 0 24 24" fill="#16a34a"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="order"></span></a>
   </section>
   <footer dir="ltr">© 2026 WorkRoster</footer>
@@ -200,14 +202,14 @@
           f1: 'Shift calendar', f2: 'Interactive ring calendar', f3: 'Leave & holidays', f4: 'Overtime hours', f5: 'Remote work days', f6: 'Reminders',
           aboutNote: 'No account · No ads · Your data stays on your phone', tourT: 'Watch the app tour', tourS: 'Every feature in 2 minutes (Arabic)',
           proH: 'WorkRoster PRO for supervisors & team leaders', p1: "The whole team's schedule and who is on leave each day", p2: 'Approve leave and remote-work requests',
-          p3: 'Spot coverage gaps before they happen', p4: 'PDF & Excel reports · Sign in with Google or Apple', order: 'Order now', orderMsg: "Hi, I'd like to order WorkRoster PRO" },
+          p3: 'Spot coverage gaps before they happen', p4: 'PDF & Excel reports · Sign in with Google or Apple', watchPro: 'Watch the PRO video (Arabic)', order: 'Order now', orderMsg: "Hi, I'd like to order WorkRoster PRO" },
     ar: { name: 'مصطفى هلال العميري', name2: 'مطوّر ومبرمج تطبيقات', video: 'شاهد جولة في التطبيق', dl: 'حمّل تطبيق WorkRoster', dlSub: 'مجانًا على آيفون وأندرويد',
           andSmall: 'Download for', call: 'اتصال', wa: 'واتساب', chat: 'راسلني مباشرة', email: 'البريد الإلكتروني', ig: 'إنستغرام', save: 'أضف إلى جهات الاتصال', copied: 'تم نسخ الرابط',
           aboutH: 'حول التطبيق', aboutP: 'WorkRoster يجمع شفتاتك وإجازاتك وساعات عملك في تقويم واحد واضح. اعرف شفتك اليوم وبكرة، وتابع العمل الإضافي شهرًا بشهر.',
           f1: 'تقويم الشفتات', f2: 'تقويم دائري تفاعلي', f3: 'الإجازات والعطل', f4: 'العمل الإضافي', f5: 'العمل عن بعد', f6: 'التنبيهات',
           aboutNote: 'بدون حساب · بدون إعلانات · بياناتك على جوالك', tourT: 'شاهد جولة في التطبيق', tourS: 'كل المزايا في دقيقتين بالصوت',
           proH: 'WorkRoster PRO للمشرفين وقادة الفرق', p1: 'جدول الفريق كامل ومن في إجازة كل يوم', p2: 'الموافقة على طلبات الإجازة والعمل عن بعد',
-          p3: 'كشف النقص في التغطية قبل حدوثه', p4: 'تقارير PDF و Excel · دخول بحساب Google أو Apple', order: 'اطلبه الآن', orderMsg: 'أرغب في طلب WorkRoster PRO' },
+          p3: 'كشف النقص في التغطية قبل حدوثه', p4: 'تقارير PDF و Excel · دخول بحساب Google أو Apple', watchPro: 'شاهد فيديو WorkRoster PRO', order: 'اطلبه الآن', orderMsg: 'أرغب في طلب WorkRoster PRO' },
   };
   let L;
   function setLang(l) {

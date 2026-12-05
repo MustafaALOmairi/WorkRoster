@@ -48,7 +48,8 @@
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
   // try to play with sound; if the browser blocks it, play muted and offer a sound button
-  const v = document.getElementById('v'), en = l === 'en'; v.poster = en ? '../app-tour-en-poster.jpg' : '../app-tour-poster.jpg'; v.src = en ? '../app-tour-en.mp4' : '../app-tour.mp4';
+  const v = document.getElementById('v'), en = l === 'en', pro = new URLSearchParams(location.search).get('v') === 'pro';
+  if (pro) { v.poster = '../pro-tour-poster.jpg'; v.src = '../pro-tour.mp4'; } else { v.poster = en ? '../app-tour-en-poster.jpg' : '../app-tour-poster.jpg'; v.src = en ? '../app-tour-en.mp4' : '../app-tour.mp4'; }
   const btn = document.getElementById('sound');
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); btn.classList.add('on'); });
   btn.onclick = () => { v.muted = false; v.play(); btn.classList.remove('on'); };

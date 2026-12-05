@@ -79,5 +79,6 @@ footer a { color: var(--muted); }
 .vlang { display: flex; justify-content: center; gap: 6px; margin: -6px auto 16px; padding: 4px; width: max-content; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
 .vlang button { border: 0; cursor: pointer; font: 700 15px 'Tajawal', system-ui, sans-serif; color: var(--muted); background: transparent; padding: 6px 18px; border-radius: 999px; }
 .vlang button.on { color: #fff; background: linear-gradient(90deg, var(--green), var(--blue)); }
+.vtitle { text-align: center; margin: 34px 0 4px; font-size: 24px; }
 .vwrap { display: flex; justify-content: center; }
 .vwrap video { width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 26px; background: #e6f4f8; border: 4px solid #fff; box-shadow: 0 24px 60px rgba(11,79,179,.2); }
