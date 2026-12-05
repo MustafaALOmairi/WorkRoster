@@ -49,6 +49,7 @@
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
   // try to play with sound; if the browser blocks it, play muted and offer a sound button
   const v = document.getElementById('v'), btn = document.getElementById('sound');
+  if (new URLSearchParams(location.search).get('v') === 'tour') { v.poster = '../app-tour-poster.jpg'; v.src = '../app-tour.mp4'; }
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); btn.classList.add('on'); });
   btn.onclick = () => { v.muted = false; v.play(); btn.classList.remove('on'); };
   v.addEventListener('volumechange', () => { if (!v.muted) btn.classList.remove('on'); });
