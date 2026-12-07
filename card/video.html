@@ -25,7 +25,7 @@
   .brand img { width: 36px; height: 36px; }
   .brand .w { color: var(--blue); } .brand .r { color: var(--green); }
   .stage { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; padding: 14px 0 4px; }
-  video { height: 100%; max-height: 88vh; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 24px; background: #cfeaf3; border: 4px solid #fff; box-shadow: 0 24px 60px rgba(11,79,179,.22); }
+  video { width: 100%; max-width: 1100px; max-height: 88vh; aspect-ratio: 16 / 9; border-radius: 16px; background: #cfeaf3; border: 4px solid #fff; box-shadow: 0 24px 60px rgba(11,79,179,.22); }
   .sound { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); display: none; align-items: center; gap: 8px; border: 0; cursor: pointer; color: #fff; font: 800 15px 'Barlow', 'Tajawal', sans-serif;
     padding: 11px 18px; border-radius: 999px; background: var(--grad); box-shadow: 0 10px 24px rgba(11,79,179,.3); }
   .sound.on { display: flex; }
@@ -38,7 +38,7 @@
   <div class="brand" dir="ltr"><img src="logo.png" alt=""><span><span class="w">Work</span><span class="r">Roster</span></span></div>
 </header>
 <div class="stage">
-  <video id="v" playsinline controls preload="auto"></video>
+  <video id="v" playsinline controls loop preload="auto"></video>
   <button class="sound" id="sound" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><span data-t="sound"></span></button>
 </div>
 <script>
@@ -49,7 +49,7 @@
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
   // try to play with sound; if the browser blocks it, play muted and offer a sound button
   const v = document.getElementById('v'), en = l === 'en', pro = new URLSearchParams(location.search).get('v') === 'pro';
-  if (pro) { v.poster = en ? '../pro-tour-en-poster.jpg' : '../pro-tour-poster.jpg'; v.src = en ? '../pro-tour-en.mp4' : '../pro-tour.mp4'; } else { v.poster = en ? '../app-tour-en-poster.jpg' : '../app-tour-poster.jpg'; v.src = en ? '../app-tour-en.mp4' : '../app-tour.mp4'; }
+  if (pro) { v.poster = en ? '../pro-tour-en-poster.jpg?v=2' : '../pro-tour-poster.jpg?v=2'; v.src = en ? '../pro-tour-en.mp4?v=2' : '../pro-tour.mp4?v=2'; } else { v.poster = en ? '../app-tour-en-poster.jpg?v=2' : '../app-tour-poster.jpg?v=2'; v.src = en ? '../app-tour-en.mp4?v=2' : '../app-tour.mp4?v=2'; }
   const btn = document.getElementById('sound');
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); btn.classList.add('on'); });
   btn.onclick = () => { v.muted = false; v.play(); btn.classList.remove('on'); };
