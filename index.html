@@ -36,8 +36,11 @@
   <section class="sec" id="video">
     <h2>شاهد التطبيق</h2>
     <p class="sub">جولة على كل مزايا WorkRoster، بالصوت وفي دقيقتين.</p>
-    <div class="vlang" role="group" aria-label="لغة الفيديو" data-for="tour" data-ar="app-tour.mp4?v=2|app-tour-poster.jpg?v=2" data-en="app-tour-en.mp4?v=2|app-tour-en-poster.jpg?v=2"><button type="button" data-v="ar" class="on">العربية</button><button type="button" data-v="en" lang="en">English</button></div>
-    <div class="vwrap"><video id="tour" src="app-tour.mp4?v=2" poster="app-tour-poster.jpg?v=2" controls loop playsinline preload="none"></video></div>
+    <div class="vbar">
+      <div class="vlang vkind" role="group" aria-label="الفيديو"><button type="button" data-k="app" class="on">WorkRoster</button><button type="button" data-k="pro">WorkRoster PRO</button></div>
+      <div class="vlang vlg" role="group" aria-label="لغة الفيديو"><button type="button" data-v="ar" class="on">العربية</button><button type="button" data-v="en" lang="en">English</button></div>
+    </div>
+    <div class="vwrap"><video id="tour" src="app-tour.mp4?v=2" poster="app-tour-poster.jpg?v=2" controls playsinline preload="none"></video></div>
   </section>
 
   <section class="sec" id="features">
@@ -79,7 +82,23 @@
 <script>
   (function () {
     var en = !(navigator.language || '').toLowerCase().startsWith('ar');
-    document.querySelectorAll('.vlang').forEach(function (g) {
+    // top player: WorkRoster and PRO take turns (one ends → the other starts), in the chosen language
+    (function () {
+      var v = document.getElementById('tour'), kind = 'app', lang = en ? 'en' : 'ar';
+      var kb = document.querySelectorAll('.vkind button'), lb = document.querySelectorAll('.vlg button');
+      function show(play) {
+        var b = (kind === 'app' ? 'app-tour' : 'pro-tour') + (lang === 'en' ? '-en' : '');
+        v.poster = b + '-poster.jpg?v=2'; v.src = b + '.mp4?v=2';
+        kb.forEach(function (x) { x.classList.toggle('on', x.dataset.k === kind); });
+        lb.forEach(function (x) { x.classList.toggle('on', x.dataset.v === lang); });
+        if (play) { var p = v.play(); if (p && p.catch) p.catch(function () { }); }
+      }
+      kb.forEach(function (x) { x.onclick = function () { if (kind !== x.dataset.k) { var pl = !v.paused; kind = x.dataset.k; show(pl); } }; });
+      lb.forEach(function (x) { x.onclick = function () { if (lang !== x.dataset.v) { var pl = !v.paused; lang = x.dataset.v; show(pl); } }; });
+      v.addEventListener('ended', function () { kind = kind === 'app' ? 'pro' : 'app'; show(true); });
+      if (en) show(false);
+    })();
+    document.querySelectorAll('.vlang[data-for]').forEach(function (g) {
       var v = document.getElementById(g.dataset.for), bs = g.querySelectorAll('button');
       function pick(l) { var f = g.dataset[l].split('|'); if (v.getAttribute('src') === f[0]) return; v.pause(); v.poster = f[1]; v.src = f[0]; bs.forEach(function (b) { b.classList.toggle('on', b.dataset.v === l); }); }
       bs.forEach(function (b) { b.onclick = function () { pick(b.dataset.v); }; });
